@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aqibaziz24.github.io/Aqofy/sitemap.xml
