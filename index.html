@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Aqofy — Social Hub</title>
+  <meta name="description" content="Aqofy — Social Hub featuring Chat Zone, Game Hub, PicShare, and Earn Hub." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:site_name" content="Aqofy" />
+  <meta property="og:title" content="Aqofy — Social Hub" />
+  <meta property="og:description" content="Aqofy — Social Hub featuring Chat Zone, Game Hub, PicShare, and Earn Hub." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aqofy — Social Hub" />
+  <meta name="twitter:description" content="Aqofy — Social Hub featuring Chat Zone, Game Hub, PicShare, and Earn Hub." />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Aqofy",
+      "applicationCategory": "SocialNetworkingApplication",
+      "operatingSystem": "All",
+      "description": "Aqofy — Social Hub featuring Chat Zone, Game Hub, PicShare, and Earn Hub.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='55%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='31' fill='url(%23g)'/%3E%3Cpath d='M32 14c-10.5 0-19 7.5-19 16.8 0 3.7 1.3 7.1 3.6 9.9L14.5 48l7.9-2.4c2.9 1.5 6.1 2.4 9.6 2.4 10.5 0 19-7.5 19-16.8S42.5 14 32 14z' fill='%23ffffff'/%3E%3Cpath d='M25.5 38.5L32 22.5l6.5 16' fill='none' stroke='%231d4ed8' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M27.2 33.4c1.6-2 3.3-2 4.8 0s3.2 2 4.8 0' fill='none' stroke='%2306b6d4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "appwrite": "https://cdn.jsdelivr.net/npm/appwrite@30.0.0/+esm"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 1. Auth Screen -->
+  <section id="authScreen" class="auth-wrap">
+    <div class="auth-hero-viewport">
+      <div class="auth-hero-spacer" aria-hidden="true"></div>
+      <div class="auth-card">
+        <div class="brand-block">
+          <div class="brand-lockup" aria-label="Aqofy">
+            <svg class="brand-circle" viewBox="0 0 64 64" role="img" aria-label="Aqofy logo">
+              <defs>
+                <linearGradient id="aqofyG1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1d4ed8" />
+                  <stop offset="55%" stop-color="#0ea5e9" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="31" fill="url(#aqofyG1)" />
+              <circle cx="32" cy="32" r="29" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <path d="M32 14c-10.5 0-19 7.5-19 16.8 0 3.7 1.3 7.1 3.6 9.9L14.5 48l7.9-2.4c2.9 1.5 6.1 2.4 9.6 2.4 10.5 0 19-7.5 19-16.8S42.5 14 32 14z" fill="#ffffff" />
+              <path d="M25.5 38.5L32 22.5l6.5 16" fill="none" stroke="#1d4ed8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M27.2 33.4c1.6-2 3.3-2 4.8 0s3.2 2 4.8 0" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <span class="brand-wordmark">Aqofy</span>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button id="loginTab" class="tab active" type="button">Login</button>
+          <button id="signupTab" class="tab" type="button">Sign Up</button>
+        </div>
+
+        <form id="authForm">
+          <div id="usernameField" class="field hidden">
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" placeholder="Choose a username" />
+          </div>
+          <div class="field">
+            <label id="emailLabel" for="email">Email address</label>
+            <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" placeholder="Enter password" minlength="6" required />
+          </div>
+          <div id="confirmPasswordField" class="field hidden">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm your password" minlength="6" />
+          </div>
+          <button id="submitAuth" class="btn" type="submit">Login</button>
+          <div id="authMessage" class="message" role="status"></div>
+        </form>
+
+        <div class="links">
+          <button id="forgotLink" class="link" type="button">Forgot password?</button>
+          <button id="guestLink" class="link" type="button">Continue as guest</button>
+        </div>
+      </div>
+
+      <footer class="auth-footer-bar">
+        <div id="authCopyright" class="auth-copyright">© 2026 Aqofy. All Rights Reserved.</div>
+      </footer>
+    </div>
+
+    <div class="auth-stats-section" aria-label="Aqofy Community Insights">
+      <div class="auth-stats-card">
+        <div class="auth-stats-head">
+          <span class="creation-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+            <span>Creation Date: <strong>11 December 2026</strong></span>
+          </span>
+        </div>
+        <div class="stats-tabs-grid">
+          <div class="stat-mini-tab">
+            <span class="stat-mini-icon users">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            </span>
+            <span class="stat-mini-copy">
+              <small>Lifetime Users Joined</small>
+              <strong id="statTotalUsers" class="tabular-nums">0</strong>
+            </span>
+          </div>
+          <div class="stat-mini-tab">
+            <span class="stat-mini-icon time">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+            </span>
+            <span class="stat-mini-copy">
+              <small>Avg Time / User</small>
+              <strong id="statAvgTime" class="tabular-nums">0s</strong>
+            </span>
+          </div>
+          <div class="stat-mini-tab">
+            <span class="stat-mini-icon day">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
+            </span>
+            <span class="stat-mini-copy">
+              <small>Per Day Joined</small>
+              <strong id="statPerDay" class="tabular-nums">0</strong>
+            </span>
+          </div>
+          <div class="stat-mini-tab">
+            <span class="stat-mini-icon month">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+            </span>
+            <span class="stat-mini-copy">
+              <small>Per Month Joined</small>
+              <strong id="statPerMonth" class="tabular-nums">0</strong>
+            </span>
+          </div>
+          <div class="stat-mini-tab stat-mini-wide">
+            <span class="stat-mini-icon year">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg>
+            </span>
+            <span class="stat-mini-copy">
+              <small>Per Year Joined</small>
+              <strong id="statPerYear" class="tabular-nums">0</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Loading Screen -->
+  <section id="loadingScreen" class="loading-wrap hidden">
+    <div class="loading-card">
+      <div class="brand-lockup" aria-label="Aqofy">
+        <svg class="brand-circle" viewBox="0 0 64 64" role="img" aria-label="Aqofy logo">
+          <defs>
+            <linearGradient id="aqofyG2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1d4ed8" />
+              <stop offset="55%" stop-color="#0ea5e9" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="31" fill="url(#aqofyG2)" />
+          <circle cx="32" cy="32" r="29" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+          <path d="M32 14c-10.5 0-19 7.5-19 16.8 0 3.7 1.3 7.1 3.6 9.9L14.5 48l7.9-2.4c2.9 1.5 6.1 2.4 9.6 2.4 10.5 0 19-7.5 19-16.8S42.5 14 32 14z" fill="#ffffff" />
+          <path d="M25.5 38.5L32 22.5l6.5 16" fill="none" stroke="#1d4ed8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M27.2 33.4c1.6-2 3.3-2 4.8 0s3.2 2 4.8 0" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <span class="brand-wordmark">Aqofy</span>
+      </div>
+      <div class="loading-number"><span id="progressNumber">0</span><small style="font-size:22px">%</small></div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div id="loadingStatus" class="loading-sub">Getting things ready…</div>
+    </div>
+  </section>
+
+  <!-- 3. Fixed 4-Hub Screen (does NOT scroll) -->
+  <section id="hubScreen" class="fixed-viewport-screen hidden" data-testid="hub-screen">
+    <header class="topbar">
+      <div class="topbar-brand" aria-label="Aqofy">
+        <svg class="topbar-circle" viewBox="0 0 64 64" role="img" aria-label="Aqofy logo">
+          <defs>
+            <linearGradient id="aqofyG3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1d4ed8" />
+              <stop offset="55%" stop-color="#0ea5e9" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="31" fill="url(#aqofyG3)" />
+          <circle cx="32" cy="32" r="29" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+          <path d="M32 14c-10.5 0-19 7.5-19 16.8 0 3.7 1.3 7.1 3.6 9.9L14.5 48l7.9-2.4c2.9 1.5 6.1 2.4 9.6 2.4 10.5 0 19-7.5 19-16.8S42.5 14 32 14z" fill="#ffffff" />
+          <path d="M25.5 38.5L32 22.5l6.5 16" fill="none" stroke="#1d4ed8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M27.2 33.4c1.6-2 3.3-2 4.8 0s3.2 2 4.8 0" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <span class="topbar-wordmark">Aqofy</span>
+      </div>
+      <div class="top-actions">
+        <span id="hubUserName" class="user-chip"></span>
+        <button id="hubLogoutBtn" class="hub-logout-btn" type="button">Logout</button>
+      </div>
+    </header>
+    <main class="hub-main">
+      <div class="welcome hub-welcome">
+        <h1>Welcome to Aqofy</h1>
+        <p>Choose a hub to explore and connect.</p>
+        <div class="total-online"><span class="dot"></span><span id="hubTotalOnline">0</span>&nbsp;people online now</div>
+      </div>
+      <div class="hub-grid">
+        <article class="hub-card hub-chat">
+          <div>
+            <div class="room-top">
+              <div class="room-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg></div>
+              <span class="online-badge"><span class="dot"></span>Live</span>
+            </div>
+            <h2>Chat Zone</h2>
+            <p>Live chat rooms worldwide.</p>
+          </div>
+          <button id="joinChatZone" type="button">Join</button>
+        </article>
+        <article class="hub-card hub-game">
+          <div>
+            <div class="room-top">
+              <div class="room-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11" /><line x1="8" y1="9" x2="8" y2="13" /><line x1="15" y1="12" x2="15.01" y2="12" /><line x1="18" y1="10" x2="18.01" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg></div>
+            </div>
+            <h2>Game Hub</h2>
+            <p>Play mini-games with friends.</p>
+          </div>
+          <button id="joinGameHub" type="button">Join</button>
+        </article>
+        <article class="hub-card hub-pic">
+          <div>
+            <div class="room-top">
+              <div class="room-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg></div>
+            </div>
+            <h2>PicShare</h2>
+            <p>Share photos and posts.</p>
+          </div>
+          <button id="joinPicShare" type="button">Join</button>
+        </article>
+        <article class="hub-card hub-earn">
+          <div>
+            <div class="room-top">
+              <div class="room-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></div>
+            </div>
+            <h2>Earn Hub</h2>
+            <p>Activities and future rewards.</p>
+          </div>
+          <button id="joinEarnHub" type="button">Join</button>
+        </article>
+      </div>
+    </main>
+  </section>
+
+  <!-- 4. Rooms Screen -->
+  <section id="roomsScreen" class="hidden">
+    <header class="topbar">
+      <button id="menuButton" class="icon-btn" data-open-menu type="button" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg>
+      </button>
+      <div class="topbar-brand" aria-label="Aqofy">
+        <svg class="topbar-circle" viewBox="0 0 64 64" role="img" aria-label="Aqofy logo">
+          <defs>
+            <linearGradient id="aqofyG4" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1d4ed8" />
+              <stop offset="55%" stop-color="#0ea5e9" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="31" fill="url(#aqofyG4)" />
+          <circle cx="32" cy="32" r="29" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+          <path d="M32 14c-10.5 0-19 7.5-19 16.8 0 3.7 1.3 7.1 3.6 9.9L14.5 48l7.9-2.4c2.9 1.5 6.1 2.4 9.6 2.4 10.5 0 19-7.5 19-16.8S42.5 14 32 14z" fill="#ffffff" />
+          <path d="M25.5 38.5L32 22.5l6.5 16" fill="none" stroke="#1d4ed8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M27.2 33.4c1.6-2 3.3-2 4.8 0s3.2 2 4.8 0" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <span class="topbar-wordmark">Aqofy</span>
+      </div>
+      <div class="top-actions">
+        <span id="userName" class="user-chip"></span>
+        <button id="settingsButton" class="icon-btn" data-open-settings type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="welcome">
+        <h1>Choose Your Chat Room</h1>
+        <p>Find your community and start a conversation.</p>
+        <div class="total-online"><span class="dot"></span><span id="totalOnline">0</span>&nbsp;people online now</div>
+      </div>
+      <div class="rooms">
+        <article class="room-card room-pk">
+          <div class="room-top">
+            <div class="room-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></div>
+            <span class="online-badge"><span class="dot"></span><span data-online="pakistan">0</span>&nbsp;online</span>
+          </div>
+          <h2>Pakistan Chat</h2>
+          <p>Connect and chat with people from Pakistan.</p>
+          <button type="button" data-room="Pakistan Chat">Enter Room</button>
+        </article>
+        <article class="room-card room-global">
+          <div class="room-top">
+            <div class="room-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></div>
+            <span class="online-badge"><span class="dot"></span><span data-online="global">0</span>&nbsp;online</span>
+          </div>
+          <h2>Global Chat</h2>
+          <p>Meet people and make friends from around the world.</p>
+          <button type="button" data-room="Global Chat">Enter Room</button>
+        </article>
+      </div>
+    </main>
+  </section>
+
+  <!-- 5. Friends Screen -->
+  <section id="friendsScreen" class="hidden">
+    <header class="page-topbar">
+      <div class="page-left"><button class="icon-btn" data-open-menu type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg></button></div>
+      <h1>Friends</h1>
+      <div class="page-right"><button class="icon-btn" data-open-settings type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg></button></div>
+    </header>
+    <div class="friends-tabs">
+      <button class="tab active" data-friends-tab="friends" type="button">Friends</button>
+      <button class="tab" data-friends-tab="requests" type="button">Requests</button>
+      <button class="tab" data-friends-tab="blocked" type="button">Blocked</button>
+      <button class="tab" data-friends-tab="add" type="button">Add</button>
+    </div>
+    <div id="friendsSearchWrap" class="friends-search hidden">
+      <input id="friendSearch" placeholder="Search by name…" autocomplete="off" />
+      <button id="friendSearchBtn" type="button">Search</button>
+    </div>
+    <div id="friendsList" class="people-list"></div>
+  </section>
+
+  <!-- 6. Profile Screen -->
+  <section id="profileScreen" class="hidden">
+    <header class="page-topbar">
+      <div class="page-left"><button class="icon-btn" data-open-menu type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg></button></div>
+      <h1>Profile</h1>
+      <div class="page-right"><button class="icon-btn" data-open-settings type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg></button></div>
+    </header>
+    <div class="profile-wrap">
+      <div class="profile-card">
+        <div class="profile-dp-wrap">
+          <div class="profile-dp" id="profileDp">A</div>
+          <button class="dp-camera" id="dpCameraBtn" type="button" aria-label="Change photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg></button>
+          <input id="dpInput" type="file" accept="image/*" class="hidden" />
+        </div>
+        <h2 id="profileName">Profile</h2>
+        <p class="profile-bio" id="profileBio">No bio yet.</p>
+        <div class="profile-chips">
+          <span class="chip" id="profileAgeChip">Age: Not set</span>
+          <span class="chip" id="profileGenderChip">Gender: Not set</span>
+          <span class="chip" id="profileCountryChip">Country: Not set</span>
+        </div>
+        <div class="profile-card-actions">
+          <button id="profileEditBtn" class="btn" type="button">Edit Profile</button>
+          <button id="profileRemovePhoto" class="btn secondary" type="button">Remove Photo</button>
+        </div>
+      </div>
+      <div class="profile-edit-card" id="profileEditCard">
+        <h3>Edit Profile</h3>
+        <p style="color:var(--muted);font-size:13px;margin:6px 0 0">Update your username, bio, age, gender and country.</p>
+        <form id="profileForm">
+          <div class="field"><label for="editName">Username</label><input id="editName" placeholder="Your username" required /></div>
+          <div class="field"><label for="editBio">Bio</label><textarea id="editBio" placeholder="Write something about yourself…" maxlength="160"></textarea></div>
+          <div class="row2">
+            <div class="field"><label for="editAge">Age</label><input id="editAge" type="number" min="13" max="100" placeholder="e.g. 22" /></div>
+            <div class="field"><label for="editGender">Gender</label><select id="editGender"><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select></div>
+          </div>
+          <div class="field"><label for="editCountry">Country</label><select id="editCountry"><option value="">Select country</option><option value="Pakistan">Pakistan</option><option value="India">India</option><option value="Bangladesh">Bangladesh</option><option value="United Arab Emirates">United Arab Emirates</option><option value="Saudi Arabia">Saudi Arabia</option><option value="United Kingdom">United Kingdom</option><option value="United States">United States</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="Germany">Germany</option><option value="France">France</option><option value="Turkey">Turkey</option><option value="Malaysia">Malaysia</option><option value="Indonesia">Indonesia</option><option value="Afghanistan">Afghanistan</option><option value="Iran">Iran</option><option value="China">China</option><option value="Japan">Japan</option><option value="South Korea">South Korea</option><option value="Other">Other</option></select></div>
+          <button class="btn" type="submit">Save Profile</button>
+          <div id="profileMessage" class="message" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Inbox Screen (Clean list without + New Message header button) -->
+  <section id="inboxScreen" class="hidden" data-testid="inbox-screen">
+    <header class="page-topbar">
+      <div class="page-left"><button class="icon-btn" data-open-menu type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg></button></div>
+      <h1>Inbox</h1>
+      <div class="page-right"><button class="icon-btn" data-open-settings type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg></button></div>
+    </header>
+    <div class="inbox-wrap">
+      <div id="inboxList"></div>
+    </div>
+  </section>
+
+  <!-- 8. PM Chat Screen (Fixed viewport, NO settings or sounds buttons in top-right) -->
+  <section id="chatScreen" class="fixed-viewport-screen hidden" data-testid="pm-chat-screen">
+    <header class="page-topbar chat-header-bar">
+      <div class="page-left">
+        <button id="chatBack" class="back-btn" type="button" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+          <span>Back</span>
+        </button>
+      </div>
+      <div class="page-title-stack">
+        <h1 id="chatTitle">Chat</h1>
+        <span class="page-subtitle" id="chatStatus"><span class="dot"></span><span>Active now</span></span>
+      </div>
+      <div class="page-right"></div>
+    </header>
+
+    <div class="chat-wrap">
+      <div id="chatBox" class="chat-box" data-testid="pm-messages-scroll"></div>
+      <div id="pmTypingRow" class="typing-row hidden"><span id="pmTypingName">Typing</span><span class="typing-dots"><span></span><span></span><span></span></span></div>
+
+      <div class="chat-composer">
+        <div id="pmReplyBar" class="reply-bar hidden">
+          <div class="reply-bar-info"><strong id="pmReplySender">Replying to</strong><small id="pmReplyText"></small></div>
+          <button id="pmReplyCancel" class="msg-act-btn" type="button" aria-label="Cancel reply">✕</button>
+        </div>
+        <div id="pmEditBar" class="edit-bar hidden" data-testid="pm-edit-bar">
+          <div class="edit-bar-info"><strong>Editing message</strong><small id="pmEditPreview"></small></div>
+          <button id="pmEditCancel" class="msg-act-btn" type="button" aria-label="Cancel edit">✕</button>
+        </div>
+        <div id="pmEmojiTray" class="emoji-tray hidden"></div>
+        <div id="pmAttachMenu" class="attach-popover hidden" data-attach-popover>
+          <button id="pmUploadImagesBtn" class="attach-opt" type="button">
+            <span class="attach-opt-icon img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg></span>
+            <span>Images</span>
+          </button>
+          <button id="pmUploadFilesBtn" class="attach-opt" type="button">
+            <span class="attach-opt-icon file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg></span>
+            <span>Files</span>
+          </button>
+          <button id="pmShareMediaBtn" class="attach-opt" type="button">
+            <span class="attach-opt-icon media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" /></svg></span>
+            <span>Media Link</span>
+          </button>
+        </div>
+        <input id="pmImageInput" type="file" accept="image/*" multiple class="hidden" />
+        <input id="pmFileInput" type="file" multiple class="hidden" />
+
+        <div id="pmRecordBar" class="voice-record-bar hidden">
+          <span class="rec-dot"></span>
+          <span id="pmRecordTime" class="rec-time">0:00</span>
+          <div class="voice-waves" aria-hidden="true">
+            <span class="voice-bar" style="animation-delay:0ms"></span>
+            <span class="voice-bar" style="animation-delay:120ms"></span>
+            <span class="voice-bar" style="animation-delay:240ms"></span>
+            <span class="voice-bar" style="animation-delay:80ms"></span>
+            <span class="voice-bar" style="animation-delay:180ms"></span>
+            <span class="voice-bar" style="animation-delay:60ms"></span>
+            <span class="voice-bar" style="animation-delay:200ms"></span>
+          </div>
+          <button id="pmRecordCancel" class="rec-cancel-btn" type="button" aria-label="Cancel voice recording">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          </button>
+          <button id="pmRecordSend" class="rec-send-btn" type="button" aria-label="Send voice message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+          </button>
+        </div>
+
+        <form id="chatForm" class="chat-input" autocomplete="off">
+          <button id="pmEmojiBtn" class="composer-icon-btn" type="button" aria-label="Insert emoji">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" /></svg>
+          </button>
+          <div id="pmComposerPill" class="composer-pill">
+            <textarea id="chatInput" name="aqofy_pm_msg" rows="1" placeholder="Type a message..." autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" enterkeyhint="send" inputmode="text"></textarea>
+          </div>
+          <button id="pmCameraBtn" class="composer-icon-btn" type="button" data-attach-trigger aria-label="Attach images or files" title="Upload Images or Files">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+          </button>
+          <button id="pmMicBtn" class="composer-icon-btn" type="button" aria-label="Record voice message" title="Record voice message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg>
+          </button>
+          <button id="pmSendBtn" class="send-btn" type="submit" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Group Chat Screen (Fixed viewport, icon-only Back, no music/settings/online-active, compact messages) -->
+  <section id="groupChatScreen" class="fixed-viewport-screen hidden" data-testid="group-chat-screen">
+    <header class="page-topbar chat-header-bar">
+      <div class="page-left">
+        <button id="groupBack" class="icon-back-btn" type="button" aria-label="Back to Groups">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
+        </button>
+      </div>
+      <div class="page-title-stack">
+        <h1 id="groupTitle">Group Chat</h1>
+      </div>
+      <div class="page-right">
+        <button id="groupMembersBtn" class="members-chip-btn" type="button" aria-label="View group members">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+          <span id="groupMembersCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="chat-wrap">
+      <div id="groupChatBox" class="chat-box compact-chat" data-testid="chat-messages-scroll"></div>
+      <div id="groupTypingRow" class="typing-row hidden"><span id="groupTypingName">Someone is typing</span><span class="typing-dots"><span></span><span></span><span></span></span></div>
+
+      <div class="chat-composer">
+        <div id="groupReplyBar" class="reply-bar hidden">
+          <div class="reply-bar-info"><strong id="groupReplySender">Replying to</strong><small id="groupReplyText"></small></div>
+          <button id="groupReplyCancel" class="msg-act-btn" type="button" aria-label="Cancel reply">✕</button>
+        </div>
+        <div id="groupEditBar" class="edit-bar hidden" data-testid="group-edit-bar">
+          <div class="edit-bar-info"><strong>Editing message</strong><small id="groupEditPreview"></small></div>
+          <button id="groupEditCancel" class="msg-act-btn" type="button" aria-label="Cancel edit">✕</button>
+        </div>
+        <div id="groupEmojiTray" class="emoji-tray hidden"></div>
+        <div id="groupAttachMenu" class="attach-popover hidden" data-attach-popover>
+          <button id="groupUploadImagesBtn" class="attach-opt" type="button">
+            <span class="attach-opt-icon img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg></span>
+            <span>Images</span>
+          </button>
+          <button id="groupUploadFilesBtn" class="attach-opt" type="button">
+            <span class="attach-opt-icon file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg></span>
+            <span>Files</span>
+          </button>
+          <button id="groupShareMediaBtn" class="attach-opt" type="button">
+            <span class="attach-opt-icon media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" /></svg></span>
+            <span>Media Link</span>
+          </button>
+        </div>
+        <input id="groupImageInput" type="file" accept="image/*" multiple class="hidden" />
+        <input id="groupFileInput" type="file" multiple class="hidden" />
+
+        <div id="groupRecordBar" class="voice-record-bar hidden">
+          <span class="rec-dot"></span>
+          <span id="groupRecordTime" class="rec-time">0:00</span>
+          <div class="voice-waves" aria-hidden="true">
+            <span class="voice-bar" style="animation-delay:0ms"></span>
+            <span class="voice-bar" style="animation-delay:120ms"></span>
+            <span class="voice-bar" style="animation-delay:240ms"></span>
+            <span class="voice-bar" style="animation-delay:80ms"></span>
+            <span class="voice-bar" style="animation-delay:180ms"></span>
+            <span class="voice-bar" style="animation-delay:60ms"></span>
+            <span class="voice-bar" style="animation-delay:200ms"></span>
+          </div>
+          <button id="groupRecordCancel" class="rec-cancel-btn" type="button" aria-label="Cancel voice recording">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          </button>
+          <button id="groupRecordSend" class="rec-send-btn" type="button" aria-label="Send voice message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+          </button>
+        </div>
+
+        <form id="groupChatForm" class="chat-input" autocomplete="off">
+          <button id="chatEmojiBtn" class="composer-icon-btn" type="button" aria-label="Insert emoji">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" /></svg>
+          </button>
+          <div id="groupComposerPill" class="composer-pill">
+            <textarea id="groupChatInput" name="aqofy_group_msg" rows="1" placeholder="Type a message..." autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" enterkeyhint="send" inputmode="text"></textarea>
+          </div>
+          <button id="chatCameraBtn" class="composer-icon-btn" type="button" data-attach-trigger aria-label="Attach images or files" title="Upload Images or Files">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+          </button>
+          <button id="chatMicBtn" class="composer-icon-btn" type="button" aria-label="Record voice message" title="Record voice message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg>
+          </button>
+          <button id="groupSendBtn" class="send-btn" type="submit" aria-label="Send group message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="drawer" class="drawer">
+    <div class="drawer-head">
+      <button class="profile-row" data-menu="My Profile" type="button">
+        <span class="profile-avatar" id="drawerAvatar">A</span>
+        <span class="profile-info"><strong id="drawerProfileName">Profile</strong><small>View your profile</small></span>
+      </button>
+      <button id="closeMenu" class="icon-btn" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+      </button>
+    </div>
+    <div class="drawer-divider drawer-divider-major"></div>
+    <button class="menu-item" data-menu="Groups" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg><span>Groups</span></button>
+    <button class="menu-item" data-menu="Inbox" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg><span>Inbox</span><span class="menu-badge" id="inboxBadge">0</span></button>
+    <button class="menu-item" data-menu="Friends" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span>Friends</span></button>
+    <button class="menu-item" data-menu="Notifications" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg><span>Notifications</span></button>
+    <button class="menu-item" data-menu="Help & Support" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg><span>Help &amp; Support</span></button>
+    <button class="menu-item" data-menu="Leaderboard" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></svg><span>Leaderboard</span></button>
+    <div class="drawer-divider"></div>
+    <div class="drawer-section-title">Other Features</div>
+    <button class="menu-item" data-drawer-hub="game" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11" /><line x1="8" y1="9" x2="8" y2="13" /><line x1="15" y1="12" x2="15.01" y2="12" /><line x1="18" y1="10" x2="18.01" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg><span>Game Hub</span></button>
+    <button class="menu-item" data-drawer-hub="picshare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg><span>PicShare</span></button>
+    <button class="menu-item" data-drawer-hub="earn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg><span>Earn Hub</span></button>
+    <div class="drawer-divider"></div>
+    <button id="logoutButton" class="menu-item" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg><span>Logout</span></button>
+  </aside>
+
+  <!-- Guest Username Modal (Button says Continue) -->
+  <div id="guestModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guestModalTitle">
+    <div class="modal guest-modal">
+      <button id="guestCloseBtn" class="modal-close-x" type="button" aria-label="Close guest login">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+      </button>
+      <div class="guest-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+      </div>
+      <h2 id="guestModalTitle">Continue as Guest</h2>
+      <p>Enter any username to join instantly — no password or Gmail needed.</p>
+      <form id="guestForm" autocomplete="off">
+        <div class="field">
+          <label for="guestUsernameInput">Username</label>
+          <input id="guestUsernameInput" name="aqofy_guest_nick" type="text" placeholder="Enter your username…" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" />
+        </div>
+        <div id="guestError" class="message" role="status"></div>
+        <div class="modal-actions">
+          <button id="guestCancelBtn" class="btn secondary" type="button">Cancel</button>
+          <button id="guestSubmitBtn" class="btn" type="submit">Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- General Settings / Forgot Password / Info Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">Settings</h2>
+      <div id="modalBody"><p>Customize your Aqofy experience.</p></div>
+      <div class="modal-actions">
+        <button id="modalClose" class="btn secondary" type="button">Close</button>
+        <button id="modalSave" class="btn" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coming Soon Modal (Game Hub, PicShare, Notifications, Help & Support, Leaderboard, Member 3-dots) -->
+  <div id="comingSoonBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle">
+    <div class="modal coming-soon-modal">
+      <button id="comingSoonCloseX" class="modal-close-x" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+      </button>
+      <div id="comingSoonIconBox" class="cs-icon-box"></div>
+      <h2 id="comingSoonTitle">Coming Soon</h2>
+      <div class="cs-highlight-card">
+        <div class="cs-badge-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+          <span id="comingSoonHeadline">Feature coming soon!</span>
+        </div>
+        <p id="comingSoonDesc" class="cs-desc"></p>
+      </div>
+      <button id="comingSoonOkBtn" class="btn" type="button">Got it</button>
+    </div>
+  </div>
+
+  <!-- Earn Hub Modal -->
+  <div id="earnModalBackdrop" class="earn-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="earnTitle">
+    <div class="earn-box">
+      <button id="earnCloseX" class="earn-close-x" type="button" aria-label="Close Earn Hub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:18px;height:18px"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+      </button>
+      <h2 id="earnTitle" style="margin:0 0 10px">Earn Hub</h2>
+      <div class="earn-gif-stage" aria-live="polite">
+        <div class="earn-gif-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></div>
+        <div class="earn-gif-badge">Aqofy Rewards</div>
+        <div class="earn-typewriter"><span id="earnTypedText"></span><span class="earn-cursor" aria-hidden="true"></span></div>
+      </div>
+      <p class="earn-sub">Stay tuned! Aqofy Earn Hub is currently in development.</p>
+      <button id="earnCloseBtn" class="btn" type="button">Close</button>
+    </div>
+  </div>
+
+  <!-- Group Members Modal -->
+  <div id="groupMembersBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="membersModalTitle">
+    <div class="members-modal">
+      <div class="members-head">
+        <div class="members-head-text">
+          <h2 id="membersModalTitle">Group Members</h2>
+          <small id="membersModalSub" style="color:var(--muted)">0 online · 0 members</small>
+        </div>
+        <button id="membersCloseBtn" class="icon-btn" type="button" aria-label="Close members list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div class="field" style="margin:0"><input id="membersSearchInput" placeholder="Search members…" autocomplete="off" /></div>
+      <div id="membersModalList" class="members-list"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxBackdrop" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close image preview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmBackdrop" class="confirm-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-box">
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p id="confirmMsg">Do you want to continue?</p>
+      <div class="confirm-btns">
+        <button id="confirmCancel" class="confirm-cancel" type="button">Cancel</button>
+        <button id="confirmOk" class="confirm-ok" type="button">Okay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Media Link Modal -->
+  <div id="mediaShareBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mediaShareTitle">
+    <div class="modal media-share-modal">
+      <button id="mediaShareCloseX" class="modal-close-x" type="button" aria-label="Close media link dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+      </button>
+      <div class="media-modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+      </div>
+      <h2 id="mediaShareTitle">Share Media Link</h2>
+      <p>Paste an official YouTube, Instagram, Facebook, TikTok, Dailymotion, or Netflix link to share in chat.</p>
+      <form id="mediaShareForm" autocomplete="off">
+        <div class="field">
+          <label for="mediaLinkInput">Media URL</label>
+          <input id="mediaLinkInput" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="mediaCaptionInput">Note (optional)</label>
+          <input id="mediaCaptionInput" type="text" placeholder="Song or video note..." maxlength="120" autocomplete="off" />
+        </div>
+        <div id="mediaShareError" class="message" role="status"></div>
+        <div class="modal-actions">
+          <button id="mediaShareCancelBtn" class="btn secondary" type="button">Cancel</button>
+          <button id="mediaShareSubmitBtn" class="btn" type="submit">Send Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Draggable Floating Mini Media Player -->
+  <section id="miniMediaPlayer" class="mini-media-player hidden" role="region" aria-label="Mini media player" data-testid="mini-media-player">
+    <div id="miniMediaDragBar" class="mini-media-header" title="Drag mini player">
+      <div class="mini-media-drag-grip" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>
+      </div>
+      <div class="mini-media-title-wrap">
+        <strong id="miniMediaTitle">Media Player</strong>
+        <small id="miniMediaSubtitle">Official Embed</small>
+      </div>
+      <div class="mini-media-actions">
+        <a id="miniMediaExternalLink" class="mini-head-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open on official platform" title="Open on official platform">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <button id="miniMediaMinimizeBtn" class="mini-head-btn" type="button" aria-label="Minimize mini player" title="Minimize / Audio bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button id="miniMediaCloseBtn" class="mini-head-btn close" type="button" aria-label="Close mini player" title="Close player">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="miniMediaStage" class="mini-media-stage">
+      <div id="miniMediaFrameWrap" class="mini-media-frame-wrap"></div>
+      <div id="miniMediaLegalCard" class="mini-media-legal-card hidden">
+        <div class="mini-legal-badge-wrap">
+          <span id="miniLegalMark" class="media-platform-mark netflix">NF</span>
+          <span class="mini-legal-badge" id="miniLegalPlatform">Netflix</span>
+        </div>
+        <p id="miniLegalDesc">This content is protected by platform DRM and cannot play in a third-party frame. Open it safely on the official app or website.</p>
+        <a id="miniLegalOpenBtn" class="mini-legal-open-btn" href="#" target="_blank" rel="noopener noreferrer">Open Official Link</a>
+      </div>
+      <div id="miniMediaFooterBar" class="mini-media-footer-bar">
+        <span id="miniMediaFooterNote">Official media player</span>
+        <a id="miniMediaFooterOpen" href="#" target="_blank" rel="noopener noreferrer">Open source</a>
+      </div>
+    </div>
+    <div id="miniMediaAudioBar" class="mini-media-audio-bar hidden">
+      <span class="mini-audio-waves" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="miniAudioBarText" class="mini-audio-bar-text">Playing in mini mode</span>
+      <button id="miniMediaExpandBtn" class="mini-audio-expand-btn" type="button">Expand</button>
+    </div>
+  </section>
+
+  <div id="toastPill" class="toast-pill hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
